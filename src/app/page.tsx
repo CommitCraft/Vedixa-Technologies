@@ -170,11 +170,11 @@ export default function Home() {
   return (
     <main id="content" className="relative isolate flex-1">
       <section className="relative overflow-hidden">
-        <div className="section-shell relative grid min-h-[calc(100vh-5rem)] items-center py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-24">
+        <div suppressHydrationWarning className="section-shell relative grid min-h-[calc(100vh-5rem)] items-center py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-24">
           <HeroCanvas />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.35),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(212,175,127,0.18),transparent_34%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.08),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(154,216,255,0.12),transparent_34%)]" />
 
-          <div className="relative z-10 max-w-3xl space-y-8">
+          <div suppressHydrationWarning className="relative z-10 max-w-3xl space-y-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground backdrop-blur-xl">
               <Sparkles className="h-3.5 w-3.5 text-accent" />
               Digital + spatial studio
@@ -199,7 +199,7 @@ export default function Home() {
                 <a href="#services">Explore capabilities</a>
               </Button>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div suppressHydrationWarning className="grid gap-3 sm:grid-cols-3">
               {principles.map((item) => (
                 <div key={item.title} className="glass-panel rounded-3xl p-4">
                   <p className="font-display text-lg font-medium text-foreground">{item.title}</p>
@@ -209,8 +209,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-10 lg:mt-0">
-            <div className="glass-panel relative overflow-hidden rounded-4xl p-6 shadow-[0_24px_90px_rgba(15,23,42,0.16)]">
+          <div suppressHydrationWarning className="relative z-10 mt-10 lg:mt-0">
+            <div suppressHydrationWarning className="glass-panel relative overflow-hidden rounded-4xl p-6 shadow-[0_24px_90px_rgba(15,23,42,0.16)]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.28),transparent_35%)] dark:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_35%)]" />
               <div className="relative grid gap-5">
                 <div className="flex items-start justify-between gap-4">
@@ -252,7 +252,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="section-shell relative z-10 pb-8">
+        <div suppressHydrationWarning className="section-shell relative z-10 pb-8">
           <BrandMarquee />
         </div>
       </section>
@@ -417,7 +417,7 @@ export default function Home() {
               title="Start with the outcome you want. We will map the path to get there."
               description="Share the brief, the discipline, or the business problem. We will respond with a clear next step and an honest recommendation."
             />
-            <div className="glass-panel rounded-[28px] p-6">
+            <div suppressHydrationWarning className="glass-panel rounded-[28px] p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
                 Good fit for
               </p>

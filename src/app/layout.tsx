@@ -63,7 +63,7 @@ export default function RootLayout({
     >
       <body suppressHydrationWarning className="min-h-full bg-background text-foreground">
         <ThemeProvider>
-          <div className="relative flex min-h-screen flex-col overflow-hidden">
+          <div suppressHydrationWarning className="relative flex min-h-screen flex-col overflow-hidden">
             <ScrollProgress />
             <SiteHeader />
             {children}

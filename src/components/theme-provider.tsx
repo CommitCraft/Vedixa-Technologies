@@ -10,9 +10,10 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   return (
     <Provider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="light"
+      enableSystem={false}
       disableTransitionOnChange
+      storageKey="vedixa-theme"
     >
       {children}
     </Provider>

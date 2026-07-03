@@ -22,7 +22,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/70 backdrop-blur-2xl">
-      <div className="section-shell flex h-20 items-center justify-between gap-4">
+      <div suppressHydrationWarning className="section-shell flex h-20 items-center justify-between gap-4">
         <Link href="/" className="group flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-foreground text-background shadow-[0_16px_40px_rgba(16,17,20,0.18)] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-background dark:text-foreground">
             <Sparkles className="h-5 w-5" />
@@ -49,7 +49,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div suppressHydrationWarning className="flex items-center gap-2">
           <ThemeToggle />
           <Button asChild className="hidden sm:inline-flex" variant="outline">
             <Link href="#contact">Start a project</Link>
