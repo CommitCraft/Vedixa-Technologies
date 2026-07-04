@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const footerLinks = [
   { label: "Services", href: "#services" },
   { label: "Approach", href: "#approach" },
@@ -24,13 +22,13 @@ export function SiteFooter() {
         <div className="space-y-4 md:text-right">
           <nav className="flex flex-wrap gap-3 md:justify-end" aria-label="Footer navigation">
             {footerLinks.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="rounded-full border border-border/60 px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
           <p className="text-sm text-muted-foreground">

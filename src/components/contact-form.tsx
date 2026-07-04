@@ -38,17 +38,27 @@ export function ContactForm() {
     setStatus("sending");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(values),
-      });
+      const subject = encodeURIComponent(`Vedixa project inquiry from ${values.name}`);
+      const body = encodeURIComponent(
+        [
+          `Name: ${values.name}`,
+          `Email: ${values.email}`,
+          `Company: ${values.company || "Not provided"}`,
+          `Primary need: ${values.service}`,
+          `Budget range: ${values.budget}`,
+          `Timeline: ${values.timeline}`,
+          "",
+          values.message,
+        ].join("\n"),
+      );
 
-      if (!response.ok) {
-        throw new Error("Request failed");
-      }
+      const mailtoUrl = `mailto:hello@vedixa.com?subject=${subject}&body=${body}`;
+      const link = document.createElement("a");
+      link.href = mailtoUrl;
+      link.rel = "noreferrer noopener";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
 
       reset(defaultValues);
       setStatus("success");
@@ -118,7 +128,7 @@ export function ContactForm() {
       {status === "success" ? (
         <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
           <CheckCircle2 className="h-4.5 w-4.5" />
-          Your message has been sent. We will get back to you shortly.
+          Your email app should open with the brief prefilled. We will get back to you shortly.
         </div>
       ) : null}
 

@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a React + Vite + TypeScript project.
 
 ## Getting Started
 
@@ -6,32 +6,28 @@ First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying [src/App.tsx](src/App.tsx). The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project loads Geist and Geist Mono through Google Fonts in [src/app/globals.css](src/app/globals.css).
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+To learn more about Vite and React, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Vite Documentation](https://vite.dev/guide/)
+- [React Documentation](https://react.dev/learn)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You can check out [the Vite GitHub repository](https://github.com/vitejs/vite) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Run `npm run build` to generate the production bundle in `dist/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Vedixa-Technologies
+## Notes
+
+- Contact submission uses a frontend mailto handoff instead of a server API.
+- Static SEO fallbacks live in [public/robots.txt](public/robots.txt) and [public/sitemap.xml](public/sitemap.xml).

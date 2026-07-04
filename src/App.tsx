@@ -21,7 +21,11 @@ import { BrandMarquee } from "@/components/brand-marquee";
 import { ContactForm } from "@/components/contact-form";
 import { HeroCanvas } from "@/components/hero-canvas";
 import { MotionSection } from "@/components/motion-section";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SectionHeading } from "@/components/section-heading";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -166,11 +170,14 @@ const process = [
   },
 ];
 
-export default function Home() {
+function HomePage() {
   return (
     <main id="content" className="relative isolate flex-1">
-      <section className="relative overflow-hidden">
-        <div suppressHydrationWarning className="section-shell relative grid min-h-[calc(100vh-5rem)] items-center py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-24">
+      <section id="top" className="relative overflow-hidden">
+        <div
+          suppressHydrationWarning
+          className="section-shell relative grid min-h-[calc(100vh-5rem)] items-center py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-24"
+        >
           <HeroCanvas />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.35),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(212,175,127,0.18),transparent_34%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.08),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(154,216,255,0.12),transparent_34%)]" />
 
@@ -386,8 +393,8 @@ export default function Home() {
               </p>
               <CardTitle className="text-3xl">Production-ready patterns for modern teams.</CardTitle>
               <CardDescription className="text-base leading-7">
-                The stack is intentionally narrow: Next.js App Router, TypeScript, Tailwind,
-                motion systems, and structured forms that can be extended into a real pipeline.
+                The stack is intentionally narrow: React, TypeScript, Tailwind, motion systems,
+                and structured forms that can be extended into a real pipeline.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -396,7 +403,7 @@ export default function Home() {
                   ["Core web vitals", "Optimized for fast initial paint and lean client bundles."],
                   ["SEO", "Metadata, sitemap, robots, and share previews are in place."],
                   ["Theming", "Light and dark modes use the same design tokens."],
-                  ["Forms", "React Hook Form with server validation endpoint."],
+                  ["Forms", "React Hook Form with a frontend mailto handoff."],
                 ].map(([title, copy]) => (
                   <div key={title} className="rounded-2xl border border-border/60 bg-background/70 p-4">
                     <p className="font-medium text-foreground">{title}</p>
@@ -458,5 +465,18 @@ export default function Home() {
         </div>
       </MotionSection>
     </main>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <div suppressHydrationWarning className="relative flex min-h-screen flex-col overflow-hidden">
+        <ScrollProgress />
+        <SiteHeader />
+        <HomePage />
+        <SiteFooter />
+      </div>
+    </ThemeProvider>
   );
 }

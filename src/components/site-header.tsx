@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Sparkles, X } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -23,7 +22,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/70 backdrop-blur-2xl">
       <div suppressHydrationWarning className="section-shell flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-3">
+        <a href="#top" className="group flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-foreground text-background shadow-[0_16px_40px_rgba(16,17,20,0.18)] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-background dark:text-foreground">
             <Sparkles className="h-5 w-5" />
           </span>
@@ -35,24 +34,24 @@ export function SiteHeader() {
               Technologies
             </span>
           </span>
-        </Link>
+        </a>
 
         <nav className="hidden items-center gap-2 lg:flex" aria-label="Main navigation">
           {navigation.map((item) => (
-            <Link
+            <a
               key={item.href}
               href={item.href}
               className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
         <div suppressHydrationWarning className="flex items-center gap-2">
           <ThemeToggle />
           <Button asChild className="hidden sm:inline-flex" variant="outline">
-            <Link href="#contact">Start a project</Link>
+            <a href="#contact">Start a project</a>
           </Button>
           <Button
             type="button"
@@ -78,7 +77,7 @@ export function SiteHeader() {
             <div className="section-shell py-5">
               <div className="grid gap-2">
                 {navigation.map((item) => (
-                  <Link
+                  <a
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
@@ -87,13 +86,13 @@ export function SiteHeader() {
                     )}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 ))}
               </div>
               <Button asChild className="mt-4 w-full" variant="accent">
-                <Link href="#contact" onClick={() => setOpen(false)}>
+                <a href="#contact" onClick={() => setOpen(false)}>
                   Start a project
-                </Link>
+                </a>
               </Button>
             </div>
           </motion.div>
